@@ -1,0 +1,60 @@
+const captionY = captionPosition === "center"
+? heartMetrics.centerY
+: heartMetrics.centerY + heartMetrics.scale * 16.2 + (isMobile ? 18 : 26);
+
+const glowPulse = 0.82 + 0.18  Math.sin(tick  0.045);
+
+ctx.font = 700 ${captionFontSize}px "Noto Sans Armenian", "Inter", "Segoe UI", "Arial Unicode MS", Arial, sans-serif;
+ctx.fillStyle = rgba(255, 224, 188, ${glowPulse.toFixed(3)});
+ctx.shadowColor = "rgba(255, 120, 46, 0.95)";
+ctx.shadowBlur = 22;
+ctx.fillText(text, heartMetrics.centerX, captionY);
+}
+
+ctx.restore();
+animationFrameId = requestAnimationFrame(render);
+}
+
+// Обработчики событий интерфейса
+restartBtn.addEventListener("click", restartAnimation);
+pauseBtn.addEventListener("click", togglePause);
+
+captionToggle.addEventListener("click", () => {
+showCaption = !showCaption;
+captionToggle.setAttribute("aria-pressed", String(showCaption));
+if (showCaption) {
+customCaptionBox.classList.remove("hidden");
+toggleDot.classList.remove("bg-white/25");
+toggleDot.classList.add("bg-orange-400");
+captionToggle.classList.add("border-orange-400/35", "text-orange-100");
+captionInput.focus();
+} else {
+customCaptionBox.classList.add("hidden");
+toggleDot.classList.add("bg-white/25");
+toggleDot.classList.remove("bg-orange-400");
+captionToggle.classList.remove("border-orange-400/35", "text-orange-100");
+}
+});
+
+captionInput.addEventListener("input", (e) => {
+captionText = e.target.value;
+});
+
+captionPos.addEventListener("change", (e) => {
+captionPosition = e.target.value;
+});
+
+window.addEventListener("resize", () => {
+resize();
+});
+
+// Запуск после загрузки страницы
+window.addEventListener("load", () => {
+resize();
+if (animationFrameId) cancelAnimationFrame(animationFrameId);
+render();
+});
+</script>
+</body>
+</html>
+`
